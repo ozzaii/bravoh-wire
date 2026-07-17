@@ -1,0 +1,58 @@
+{
+  "name": "bravoh-wire",
+  "version": "0.1.0",
+  "description": "Zod-typed WebSocket frame protocol for streaming AI chat UIs — the wire protocol BRAVOH's production AI chat runs on. Discriminated unions, crash-proof parsing, full TypeScript narrowing.",
+  "keywords": [
+    "websocket",
+    "zod",
+    "protocol",
+    "ai",
+    "chat",
+    "streaming",
+    "llm",
+    "typescript",
+    "discriminated-union",
+    "frames"
+  ],
+  "homepage": "https://github.com/ozzaii/bravoh-wire#readme",
+  "bugs": "https://github.com/ozzaii/bravoh-wire/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ozzaii/bravoh-wire.git"
+  },
+  "license": "MIT",
+  "author": "BRAVOH (https://bravoh.ai)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "peerDependencies": {
+    "zod": "^3.25.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.0",
+    "zod": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
