@@ -59,8 +59,9 @@ export function frame<T extends string, D extends z.ZodType>(
 export function frame<T extends string>(
   type: T,
 ): z.ZodObject<{ type: z.ZodLiteral<T>; data: DefaultData }>
-export function frame(type: string, data?: z.ZodType) {
-  return z.object({ type: z.literal(type), data: (data ?? defaultData()) as z.ZodType })
+// Zod 3's inferred object type isn't a common return type for both overloads.
+export function frame(type: string, data?: z.ZodType): z.ZodType {
+  return z.object({ type: z.literal(type), data: data ?? defaultData() })
 }
 
 // ---------------------------------------------------------------------------
